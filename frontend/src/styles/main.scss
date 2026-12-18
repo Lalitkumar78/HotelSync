@@ -1,0 +1,361 @@
+// ============================================================
+// HostelSync design tokens
+// Direction: campus "directory board" — a residence hall's
+// wall directory and brass room-key tags, rendered digitally.
+// ============================================================
+
+:root {
+  --navy: #1b2a4a;
+  --navy-deep: #101c33;
+  --gold: #b8892b;
+  --gold-soft: #e4c98a;
+  --parchment: #f6f3ec;
+  --panel: #ffffff;
+  --ink: #232323;
+  --slate: #5c6470;
+  --line: #dedad0;
+  --success: #3d7a5c;
+  --success-soft: #e4f0e9;
+  --urgent: #9c3b2e;
+  --urgent-soft: #f4e3e0;
+  --warn: #a67418;
+  --warn-soft: #f6ecd6;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 10px;
+  --shadow-card: 0 1px 2px rgba(27, 42, 74, 0.06), 0 4px 14px rgba(27, 42, 74, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--navy-deep);
+  margin: 0;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+// ---- Sidebar: styled like a wall-mounted directory board ----
+.sidebar {
+  background: var(--navy);
+  color: var(--gold-soft);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 28px;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 2px solid transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    &.active {
+      background: rgba(184, 137, 43, 0.16);
+      color: var(--gold-soft);
+      border-left-color: var(--gold);
+    }
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+  }
+}
+
+.main-content {
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+
+  h1 { font-size: 1.9rem; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: block;
+  }
+}
+
+// ---- Generic panel/card ----
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+// ---- Signature element: the Key Tag card ----
+// Represents an allocated room like a physical hostel key tag:
+// a die-cut hole at the top, big serif room number, mono roster below.
+.key-tag {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf8 0%, #f8f4ea 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 22px 22px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: var(--shadow-card);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .tag-hostel {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-align: center;
+    margin-top: 14px;
+  }
+  .tag-room {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--navy-deep);
+    text-align: center;
+    line-height: 1;
+    margin: 6px 0 14px;
+  }
+  .tag-roster {
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tag-match {
+    margin-top: 12px;
+    font-size: 0.78rem;
+    color: var(--success);
+    background: var(--success-soft);
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: center;
+  }
+}
+
+// ---- Status badges ----
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 5px;
+
+  &.status-open, &.status-pending, &.status-submitted, &.status-requested { background: var(--warn-soft); color: var(--warn); }
+  &.status-approved, &.status-resolved, &.status-active, &.status-paid { background: var(--success-soft); color: var(--success); }
+  &.status-rejected, &.status-urgent, &.status-overdue { background: var(--urgent-soft); color: var(--urgent); }
+  &.status-in_progress, &.status-under_review { background: #e9edf5; color: var(--navy); }
+}
+
+// ---- Forms ----
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+
+  label {
+    font-size: 0.82rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  input, select, textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 0.92rem;
+    background: #fff;
+    color: var(--ink);
+
+    &:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 137, 43, 0.15);
+    }
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 7px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+
+  &.btn-primary { background: var(--navy); color: #fff; }
+  &.btn-primary:hover { background: var(--navy-deep); }
+  &.btn-gold { background: var(--gold); color: #fff; }
+  &.btn-outline { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  &.btn-danger { background: var(--urgent); color: #fff; }
+  &:active { transform: translateY(1px); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+
+  th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  tr:hover td { background: rgba(27, 42, 74, 0.02); }
+}
+
+// ---- Auth pages ----
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  background-image: radial-gradient(circle at 20% 20%, rgba(184,137,43,0.12), transparent 40%);
+}
+
+.auth-card {
+  background: var(--parchment);
+  border-radius: 14px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    color: var(--navy-deep);
+    margin-bottom: 4px;
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--slate);
+
+  .empty-icon { font-size: 2rem; margin-bottom: 10px; }
+}
+
+.muted { color: var(--slate); }
+.mt-24 { margin-top: 24px; }
+.flex { display: flex; gap: 12px; align-items: center; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
